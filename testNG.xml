@@ -1,0 +1,9 @@
+<!DOCTYPE suite SYSTEM "https://testng.org">
+<suite name="Appium Automation Suite">
+    <test name="Mobile Device Tests">
+        <classes>
+            <!-- Replace with the fully qualified path to your test class -->
+            <class name="testing.AppiumBasic"/>
+        </classes>
+    </test>
+</suite>
