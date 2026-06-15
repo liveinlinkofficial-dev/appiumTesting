@@ -1,23 +1,24 @@
 package testing;
 
 import java.net.MalformedURLException;
-import java.net.URL;
-
+import io.appium.java_client.AppiumBy;
+import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import io.appium.java_client.android.AndroidDriver;
-import io.appium.java_client.android.options.UiAutomator2Options;
+public class AppiumBasic extends BaseTest {
 
-public class AppiumBasic {
-	
 	@Test
-	public void AppiumTest() throws MalformedURLException {
-		UiAutomator2Options options= new UiAutomator2Options();
-		options.setDeviceName("Pixel 4a");
-		options.setApp("/Users/azadpratapsingh/Desktop/Frameworks and tools/appium/appiumArtifiactID/src/test/resources/resources/ApiDemos-debug.apk");
-		AndroidDriver driver = new AndroidDriver(new URL("http://127.0.0.1:4723"), options);
-		
-	}
-	
+	public void wifiSettingName() throws MalformedURLException {
+		driver.findElement(AppiumBy.accessibilityId("Preference")).click();
+		driver.findElement(AppiumBy.accessibilityId("3. Preference dependencies")).click();
+		driver.findElement(AppiumBy.id("android:id/checkbox")).click();
+		driver.findElement(AppiumBy.xpath("(//android.widget.RelativeLayout)[2]")).click();
+		String alertTitle = driver.findElement(AppiumBy.id("android:id/alertTitle")).getText();
+		Assert.assertEquals(alertTitle,"WiFi Settings");
+		driver.findElement(AppiumBy.id("android:id/edit")).sendKeys("Azad wifi");
+		driver.findElements(AppiumBy.className("android.widget.Button")).get(1).click();
 
+
+	}
 }
+
